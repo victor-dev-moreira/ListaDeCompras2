@@ -1,0 +1,15 @@
+C:\AcademiaDoProgramador\c#\ListaDeCompras\ListaDeCompras.ConsoleApp\bin\Debug\net10.0\ListaDeCompras.ConsoleApp.exe
+C:\AcademiaDoProgramador\c#\ListaDeCompras\ListaDeCompras.ConsoleApp\bin\Debug\net10.0\ListaDeCompras.ConsoleApp.deps.json
+C:\AcademiaDoProgramador\c#\ListaDeCompras\ListaDeCompras.ConsoleApp\bin\Debug\net10.0\ListaDeCompras.ConsoleApp.runtimeconfig.json
+C:\AcademiaDoProgramador\c#\ListaDeCompras\ListaDeCompras.ConsoleApp\bin\Debug\net10.0\ListaDeCompras.ConsoleApp.dll
+C:\AcademiaDoProgramador\c#\ListaDeCompras\ListaDeCompras.ConsoleApp\bin\Debug\net10.0\ListaDeCompras.ConsoleApp.pdb
+C:\AcademiaDoProgramador\c#\ListaDeCompras\ListaDeCompras.ConsoleApp\obj\Debug\net10.0\ListaDeCompras.ConsoleApp.GeneratedMSBuildEditorConfig.editorconfig
+C:\AcademiaDoProgramador\c#\ListaDeCompras\ListaDeCompras.ConsoleApp\obj\Debug\net10.0\ListaDeCompras.ConsoleApp.AssemblyInfoInputs.cache
+C:\AcademiaDoProgramador\c#\ListaDeCompras\ListaDeCompras.ConsoleApp\obj\Debug\net10.0\ListaDeCompras.ConsoleApp.AssemblyInfo.cs
+C:\AcademiaDoProgramador\c#\ListaDeCompras\ListaDeCompras.ConsoleApp\obj\Debug\net10.0\ListaDeCompras.ConsoleApp.csproj.CoreCompileInputs.cache
+C:\AcademiaDoProgramador\c#\ListaDeCompras\ListaDeCompras.ConsoleApp\obj\Debug\net10.0\ListaDeCompras.ConsoleApp.sourcelink.json
+C:\AcademiaDoProgramador\c#\ListaDeCompras\ListaDeCompras.ConsoleApp\obj\Debug\net10.0\ListaDeCompras.ConsoleApp.dll
+C:\AcademiaDoProgramador\c#\ListaDeCompras\ListaDeCompras.ConsoleApp\obj\Debug\net10.0\refint\ListaDeCompras.ConsoleApp.dll
+C:\AcademiaDoProgramador\c#\ListaDeCompras\ListaDeCompras.ConsoleApp\obj\Debug\net10.0\ListaDeCompras.ConsoleApp.pdb
+C:\AcademiaDoProgramador\c#\ListaDeCompras\ListaDeCompras.ConsoleApp\obj\Debug\net10.0\ListaDeCompras.ConsoleApp.genruntimeconfig.cache
+C:\AcademiaDoProgramador\c#\ListaDeCompras\ListaDeCompras.ConsoleApp\obj\Debug\net10.0\ref\ListaDeCompras.ConsoleApp.dll

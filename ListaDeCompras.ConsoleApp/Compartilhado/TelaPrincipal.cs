@@ -5,12 +5,12 @@ public class TelaPrincipal()
     public string ObterMenuPrincipal()
     {
         Console.WriteLine("---------------------------------");
-        Console.WriteLine("Clube da Leitura");
+        Console.WriteLine("Lista de Compras");
         Console.WriteLine("---------------------------------");
-        Console.WriteLine("1 - Gerenciar caixas de revistas");
-        Console.WriteLine("2 - Gerenciar revistas");
-        Console.WriteLine("3 - Gerenciar amigos");
-        Console.WriteLine("4 - Gerenciar empréstimos");
+        Console.WriteLine("1 - Gerenciar categorias");
+        Console.WriteLine("2 - Gerenciar produtos");
+        Console.WriteLine("3 - Gerenciar modulo de compras");
+        Console.WriteLine("4 - Gerenciar itens da lista");
         Console.WriteLine("S - Sair");
         Console.WriteLine("---------------------------------");
         Console.Write("> ");

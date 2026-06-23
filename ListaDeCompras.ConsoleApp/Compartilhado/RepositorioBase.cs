@@ -15,7 +15,6 @@ public class RepositorioBase
             }
         }
     }
-
     public bool Editar(int idSelecionado, EntidadeBase entidadeAtualizada)
     {
         EntidadeBase entidadeSelecionada = SelecionarPorId(idSelecionado);
@@ -27,7 +26,6 @@ public class RepositorioBase
 
         return true;
     }
-
     public void Excluir(int idSelecionado)
     {
         for (int i = 0; i < registros.Length; i++)
@@ -48,7 +46,6 @@ public class RepositorioBase
     {
         return registros;
     }
-
     public EntidadeBase SelecionarPorId(int idSelecionado)
     {
         for (int i = 0; i < registros.Length; i++)
