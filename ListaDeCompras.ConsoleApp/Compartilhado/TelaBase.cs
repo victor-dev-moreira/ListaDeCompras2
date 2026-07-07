@@ -26,6 +26,11 @@ public abstract class TelaBase
         string? opcaoMenu = Console.ReadLine()?.ToUpper();
         return opcaoMenu;
     }
+
+    protected virtual bool ExisteRegistroComInformacoesExclusivas(EntidadeBase entidadeBase)
+    {
+        return false;
+    }
     public void Cadastrar()
     {
         Console.WriteLine("---------------------------------");
@@ -33,6 +38,16 @@ public abstract class TelaBase
         Console.WriteLine("---------------------------------");
 
         EntidadeBase entidadeNova = ObterDadosCadastrais();
+
+        if (entidadeNova == null)
+            return;
+
+        if (ExisteRegistroComInformacoesExclusivas(entidadeNova))
+        {
+            Console.WriteLine("Pressione enter para prosseguir");
+            Console.ReadLine();
+            return;
+        }
 
         repositorio.Cadastrar(entidadeNova);
 
@@ -64,7 +79,7 @@ public abstract class TelaBase
         Console.WriteLine("Digite ENTER para continuar");
         Console.ReadLine();
     }
-    public void Excluir()
+    public virtual void Excluir()
     {
         Console.WriteLine("---------------------------------");
         Console.WriteLine($"Exclusão de {nomeEntidade}");

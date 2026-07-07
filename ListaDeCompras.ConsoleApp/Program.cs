@@ -1,113 +1,34 @@
 ﻿using ListaDeCompras.ConsoleApp.Compartilhado;
-using ListaDeCompras.ConsoleApp.ModuloCategorias;
-using ListaDeCompras.ConsoleApp.Utilidades;
 
-
-RepositorioCategoria repositorioCategoria = new RepositorioCategoria();
 TelaPrincipal telaPrincipal = new TelaPrincipal();
-TelaCategoria telaCategoria = new TelaCategoria("Categoria", repositorioCategoria);
 
 while (true)
 {
-    string opcaoMenuPrincipal = telaPrincipal.ObterMenuPrincipal();
+    ITelaOpcoes telaSelecionada = telaPrincipal.ObterMenuPrincipal();
 
-    if (opcaoMenuPrincipal == "S")
+    if (telaSelecionada == null)
         break;
 
-    if (opcaoMenuPrincipal == "1") // Categoria
+    while (true)
     {
-        while (true)
+        if (telaSelecionada is TelaBase telaBase)
         {
-            string opcaoMenuInterno = telaCategoria.ObterMenu();
 
+            string opcaoMenuInterno = telaSelecionada.ObterMenu();
             if (opcaoMenuInterno == "S")
                 break;
 
             else if (opcaoMenuInterno == "1")
-            {
-                telaCategoria.Cadastrar();
-            }
+                telaBase.Cadastrar();
+
             else if (opcaoMenuInterno == "2")
-            {
-                telaCategoria.Editar();
-            }
+                telaBase.Editar();
+
             else if (opcaoMenuInterno == "3")
-            {
-                telaCategoria.Excluir();
-            }
+                telaBase.Excluir();
+
             else if (opcaoMenuInterno == "4")
-            {
-                telaCategoria.Visualizar(true);
-            }
-        }
-    }
-    else if (opcaoMenuPrincipal == "2") // Revistas
-    {
-        string opcaoMenuInterno = null;
-        if (opcaoMenuInterno == "S")
-            break;
-
-        else if (opcaoMenuInterno == "1")
-        {
-
-        }
-        else if (opcaoMenuInterno == "2")
-        {
-
-        }
-        else if (opcaoMenuInterno == "3")
-        {
-
-        }
-        else if (opcaoMenuInterno == "4")
-        {
-
-        }
-    }
-    else if (opcaoMenuPrincipal == "3") // Amigos
-    {
-        string opcaoMenuInterno = null;
-        if (opcaoMenuInterno == "S")
-            break;
-
-        else if (opcaoMenuInterno == "1")
-        {
-
-        }
-        else if (opcaoMenuInterno == "2")
-        {
-
-        }
-        else if (opcaoMenuInterno == "3")
-        {
-
-        }
-        else if (opcaoMenuInterno == "4")
-        {
-
-        }
-    }
-    else if (opcaoMenuPrincipal == "4") // Emprestimos
-    {
-        string opcaoMenuInterno = null;
-        if (opcaoMenuInterno == "S")
-            break;
-
-        else if (opcaoMenuInterno == "1")
-        {
-
-        }
-        else if (opcaoMenuInterno == "2")
-        {
-
-        }
-        else if (opcaoMenuInterno == "3")
-        {
-
-        }
-        else if (opcaoMenuInterno == "4")
-        {
-
+                telaBase.Visualizar(true);
         }
     }
 }

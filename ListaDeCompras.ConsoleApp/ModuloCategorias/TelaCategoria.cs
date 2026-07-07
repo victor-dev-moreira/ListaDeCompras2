@@ -1,11 +1,10 @@
 using ListaDeCompras.ConsoleApp.Compartilhado;
 namespace ListaDeCompras.ConsoleApp.ModuloCategorias;
 
-public class TelaCategoria : TelaBase
+public class TelaCategoria : TelaBase, ITelaOpcoes
 {
     public readonly RepositorioCategoria repositorioCategoria;
-    public TelaCategoria(string nomeEntidade,
-    RepositorioCategoria repositorioCategoria) : base(nomeEntidade, repositorioCategoria)
+    public TelaCategoria(RepositorioCategoria repositorioCategoria) : base("Categoria", repositorioCategoria)
     {
         this.repositorioCategoria = repositorioCategoria;
     }
@@ -50,13 +49,63 @@ public class TelaCategoria : TelaBase
     protected override EntidadeBase ObterDadosCadastrais()
     {
         Console.Write("Digite o nome da categoria: ");
-        string? nomeCategoria = Console.ReadLine();
+        string? nome = Console.ReadLine();
 
+        Console.WriteLine("---------------------------------");
+        Console.WriteLine("Selecione a cor da categoria");
+        Console.WriteLine("---------------------------------");
+        Console.WriteLine("1- Branco");
+        Console.WriteLine("2- Vermelho");
+        Console.WriteLine("3- Verde");
+        Console.WriteLine("4- Azul");
         Console.Write("Digite a cor da categoria: ");
-        string? corCategoria = Console.ReadLine();
+        string? corSelecionada = Console.ReadLine();
 
-        Categoria categoriaNova = new Categoria(nomeCategoria, corCategoria);
+        CorCategoria cor;
 
-        return categoriaNova;
+        switch (corSelecionada)
+        {
+            case "1":
+                cor = CorCategoria.Branco;
+                break;
+            case "2":
+                cor = CorCategoria.Vermelho;
+                break;
+            case "3":
+                cor = CorCategoria.Verde;
+                break;
+            case "4":
+                cor = CorCategoria.Azul;
+                break;
+
+            default:
+                cor = CorCategoria.Branco;
+                break;
+        }
+
+        return new Categoria(nome, cor);
+    }
+
+    protected override bool ExisteRegistroComInformacoesExclusivas(EntidadeBase entidadeBase)
+    {
+        Categoria novaCategoria = (Categoria)entidadeBase;
+        EntidadeBase[] registros = repositorioCategoria.SelecionarTodos();
+
+        for (int i = 0; i < registros.Length; i++)
+        {
+            Categoria c = (Categoria)registros[i];
+
+            if (c == null)
+                continue;
+
+            if (c.Nome == novaCategoria.Nome)
+            {
+                Console.WriteLine("---------------------------------");
+                Console.WriteLine($"Já existe um categoria como nome \"{c.Nome}\"!");
+                Console.WriteLine("---------------------------------");
+                return true;
+            }
+        }
+        return base.ExisteRegistroComInformacoesExclusivas(entidadeBase);
     }
 }
