@@ -27,7 +27,12 @@ public abstract class TelaBase
         return opcaoMenu;
     }
 
-    protected virtual bool ExisteRegistroComInformacoesExclusivas(EntidadeBase entidadeBase)
+    protected virtual bool ExisteRegistroComInformacoesExclusivas(EntidadeBase entidadeBase, int? idIgnorado = null)
+    {
+        return false;
+    }
+
+    protected virtual bool ExistemDependenciasAtivasDoRegistro(int idRegistro)
     {
         return false;
     }
@@ -71,6 +76,13 @@ public abstract class TelaBase
 
         EntidadeBase entidadeAtualizada = ObterDadosCadastrais();
 
+        if (ExisteRegistroComInformacoesExclusivas(entidadeAtualizada, idSelecionado))
+        {
+            Console.WriteLine("Pressione enter para prosseguir");
+            Console.ReadLine();
+            return;
+        }
+
         repositorio.Editar(idSelecionado, entidadeAtualizada);
 
         Console.WriteLine("---------------------------------");
@@ -90,6 +102,13 @@ public abstract class TelaBase
         Console.WriteLine("---------------------------------");
         Console.Write("Qual Id do registro que deseja excluir? ");
         int idSelecionado = int.Parse(Console.ReadLine());
+
+        if (ExistemDependenciasAtivasDoRegistro(idSelecionado))
+        {
+            Console.WriteLine("Pressione enter para prosseguir");
+            Console.ReadLine();
+            return;
+        }
 
         repositorio.Excluir(idSelecionado);
         Console.WriteLine("---------------------------------");

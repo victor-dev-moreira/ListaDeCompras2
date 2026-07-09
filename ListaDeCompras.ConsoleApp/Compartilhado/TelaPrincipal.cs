@@ -1,17 +1,27 @@
 using ListaDeCompras.ConsoleApp.ModuloCategorias;
+using ListaDeCompras.ConsoleApp.ModuloProduto;
 namespace ListaDeCompras.ConsoleApp.Compartilhado;
 
 public class TelaPrincipal
 {
     private readonly RepositorioCategoria repositorioCategoria;
 
+    private readonly RepositorioProduto repositorioProduto;
+
     public TelaPrincipal()
     {
         repositorioCategoria = new RepositorioCategoria();
+        repositorioProduto = new RepositorioProduto();
 
         Categoria categoriaTeste = new Categoria("Produtos higienicos", CorCategoria.Azul);
-
         repositorioCategoria.Cadastrar(categoriaTeste);
+
+        Produto produtoTeste = new Produto("Detergente",
+        categoriaTeste,
+        UnidadeMedidaProduto.Un,
+        3.45m);
+
+        repositorioProduto.Cadastrar(produtoTeste);
     }
     public ITelaOpcoes ObterMenuPrincipal()
     {
@@ -28,15 +38,12 @@ public class TelaPrincipal
         string? opcaoMenuPrincipal = Console.ReadLine()?.ToUpper();
 
         if (opcaoMenuPrincipal == "1")
-            return new TelaCategoria(repositorioCategoria);
+            return new TelaCategoria(repositorioCategoria, repositorioProduto);
 
         if (opcaoMenuPrincipal == "2")
-            return null;
+            return new TelaProduto(repositorioProduto, repositorioCategoria);
 
         if (opcaoMenuPrincipal == "3")
-            return null;
-
-        if (opcaoMenuPrincipal == "4")
             return null;
 
         return null;

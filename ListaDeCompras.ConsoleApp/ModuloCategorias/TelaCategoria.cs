@@ -1,12 +1,15 @@
 using ListaDeCompras.ConsoleApp.Compartilhado;
+using ListaDeCompras.ConsoleApp.ModuloProduto;
 namespace ListaDeCompras.ConsoleApp.ModuloCategorias;
 
 public class TelaCategoria : TelaBase, ITelaOpcoes
 {
     public readonly RepositorioCategoria repositorioCategoria;
-    public TelaCategoria(RepositorioCategoria repositorioCategoria) : base("Categoria", repositorioCategoria)
+    public readonly RepositorioProduto repositorioProduto;
+    public TelaCategoria(RepositorioCategoria repositorioCategoria, RepositorioProduto repositorioProduto) : base("Categoria", repositorioCategoria)
     {
         this.repositorioCategoria = repositorioCategoria;
+        this.repositorioProduto = repositorioProduto;
     }
 
     public override void Visualizar(bool deveExibirCabecalho)
@@ -86,7 +89,7 @@ public class TelaCategoria : TelaBase, ITelaOpcoes
         return new Categoria(nome, cor);
     }
 
-    protected override bool ExisteRegistroComInformacoesExclusivas(EntidadeBase entidadeBase)
+    protected override bool ExisteRegistroComInformacoesExclusivas(EntidadeBase entidadeBase, int? idIgnorado = null)
     {
         Categoria novaCategoria = (Categoria)entidadeBase;
         EntidadeBase[] registros = repositorioCategoria.SelecionarTodos();
@@ -98,7 +101,7 @@ public class TelaCategoria : TelaBase, ITelaOpcoes
             if (c == null)
                 continue;
 
-            if (c.Nome == novaCategoria.Nome)
+            if (idIgnorado != c.Id && c.Nome == novaCategoria.Nome)
             {
                 Console.WriteLine("---------------------------------");
                 Console.WriteLine($"Já existe um categoria como nome \"{c.Nome}\"!");
@@ -106,6 +109,29 @@ public class TelaCategoria : TelaBase, ITelaOpcoes
                 return true;
             }
         }
-        return base.ExisteRegistroComInformacoesExclusivas(entidadeBase);
+        return base.ExisteRegistroComInformacoesExclusivas(entidadeBase, idIgnorado);
+    }
+    protected override bool ExistemDependenciasAtivasDoRegistro(int idRegistro)
+    {
+        Categoria categoria = (Categoria)repositorioCategoria.SelecionarPorId(idRegistro);
+
+        EntidadeBase[] registros = repositorioProduto.SelecionarTodos();
+
+        for (int i = 0; i < registros.Length; i++)
+        {
+            Produto p = (Produto)registros[i];
+
+            if (p == null)
+                continue;
+
+            if (p.Categoria.Nome == categoria.Nome)
+            {
+                Console.WriteLine("---------------------------------");
+                Console.WriteLine($"Não foi possivel excluir categoria pois existe um produto cadastrado na categoria!");
+                Console.WriteLine("---------------------------------");
+                return true;
+            }
+        }
+        return base.ExistemDependenciasAtivasDoRegistro(idRegistro);
     }
 }

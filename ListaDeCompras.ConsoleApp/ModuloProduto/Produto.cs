@@ -4,16 +4,25 @@ using ListaDeCompras.ConsoleApp.Utilidades;
 
 namespace ListaDeCompras.ConsoleApp.ModuloProduto;
 
+
+public enum UnidadeMedidaProduto
+{
+    Kg,
+    Un,
+    L,
+    Caixa,
+    Ml
+}
 public class Produto : EntidadeBase
 {
 
 
     public string Nome { get; private set; }
     public Categoria Categoria { get; private set; }
-    public string UnidadeMedida { get; private set; }
-    public int PrecoAproximado { get; private set; }
+    public UnidadeMedidaProduto UnidadeMedida { get; private set; }
+    public decimal PrecoAproximado { get; private set; }
 
-    public Produto(string nome, Categoria categoria, string unidadeMedida, int precoAproximado)
+    public Produto(string nome, Categoria categoria, UnidadeMedidaProduto unidadeMedida, decimal precoAproximado)
     {
         Id = GeradorIds.ObterIdsProduto();
         Nome = nome;
