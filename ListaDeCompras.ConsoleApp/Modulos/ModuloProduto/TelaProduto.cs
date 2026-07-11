@@ -1,4 +1,3 @@
-using System;
 using ListaDeCompras.ConsoleApp.Compartilhado;
 using ListaDeCompras.ConsoleApp.ModuloCategorias;
 

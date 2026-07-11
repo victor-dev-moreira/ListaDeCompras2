@@ -10,7 +10,7 @@ public abstract class TelaBase
         this.nomeEntidade = nomeEntidade;
         this.repositorio = repositorio;
     }
-    public string ObterMenu()
+    public virtual string ObterMenu()
     {
         Console.WriteLine("---------------------------------");
         Console.WriteLine($"Gestão de {nomeEntidade}s");

@@ -1,3 +1,6 @@
 {
-    "dotnet.defaultSolution": "ListaDeCompras.slnx"
+    "dotnet.defaultSolution": "ListaDeCompras.slnx",
+    "cSpell.words": [
+        "repositorio"
+    ]
 }
