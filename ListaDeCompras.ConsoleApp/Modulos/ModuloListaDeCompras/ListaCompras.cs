@@ -21,7 +21,7 @@ public class ListaCompras : EntidadeBase
     public string NomeDaLista { get; private set; }
     public DateTime DataDeCriacao { get; private set; }
     public Status StatusLista { get; private set; } = Status.Aberta;
-    public ItensDaLista[] Itens { get; set; } = new ItensDaLista[100];
+    public List<ItensDaLista> Itens { get; set; } = new List<ItensDaLista>();
 
     public ListaCompras(string nomeDaLista)
     {
@@ -32,26 +32,19 @@ public class ListaCompras : EntidadeBase
     }
     public void AdicionarItem(ItensDaLista itensLista)
     {
-        for (int i = 0; i < Itens.Length; i++)
-        {
-            if (Itens[i] == null)
-            {
-                Itens[i] = itensLista;
-                return;
-            }
-        }
+        Itens.Add(itensLista);
+        return;
     }
     public void RemoverItem(int idSelecionado)
     {
-        for (int i = 0; i < Itens.Length; i++)
+        for (int i = 0; i < Itens.Count; i++)
         {
             if (Itens[i] == null)
                 continue;
 
             if (Itens[i].Id == idSelecionado)
             {
-                Itens[i] = null;
-                return;
+                Itens.RemoveAt(i);
             }
         }
     }

@@ -1,11 +1,11 @@
 namespace ListaDeCompras.ConsoleApp.Compartilhado;
 
-public abstract class TelaBase
+public abstract class TelaBase<TEntidade> where TEntidade : EntidadeBase
 {
-    private string nomeEntidade = string.Empty;
-    private RepositorioBase repositorio;
+    private readonly string nomeEntidade = string.Empty;
+    private readonly RepositorioBase<TEntidade> repositorio;
 
-    protected TelaBase(string nomeEntidade, RepositorioBase repositorio)
+    protected TelaBase(string nomeEntidade, RepositorioBase<TEntidade> repositorio)
     {
         this.nomeEntidade = nomeEntidade;
         this.repositorio = repositorio;
@@ -27,7 +27,7 @@ public abstract class TelaBase
         return opcaoMenu;
     }
 
-    protected virtual bool ExisteRegistroComInformacoesExclusivas(EntidadeBase entidadeBase, int? idIgnorado = null)
+    protected virtual bool ExisteRegistroComInformacoesExclusivas(TEntidade entidadeBase, int? idIgnorado = null)
     {
         return false;
     }
@@ -42,7 +42,7 @@ public abstract class TelaBase
         Console.WriteLine($"Gestão de {nomeEntidade}");
         Console.WriteLine("---------------------------------");
 
-        EntidadeBase entidadeNova = ObterDadosCadastrais();
+        TEntidade entidadeNova = ObterDadosCadastrais();
 
         if (entidadeNova == null)
             return;
@@ -74,7 +74,7 @@ public abstract class TelaBase
         Console.Write("Qual Id do registro que deseja editar? ");
         int idSelecionado = int.Parse(Console.ReadLine());
 
-        EntidadeBase entidadeAtualizada = ObterDadosCadastrais();
+        TEntidade entidadeAtualizada = ObterDadosCadastrais();
 
         if (ExisteRegistroComInformacoesExclusivas(entidadeAtualizada, idSelecionado))
         {
@@ -119,5 +119,5 @@ public abstract class TelaBase
     }
 
     public abstract void Visualizar(bool deveExibirCabecalho);
-    protected abstract EntidadeBase ObterDadosCadastrais();
+    protected abstract TEntidade ObterDadosCadastrais();
 }

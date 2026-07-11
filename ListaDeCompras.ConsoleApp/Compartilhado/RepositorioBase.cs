@@ -1,24 +1,16 @@
 namespace ListaDeCompras.ConsoleApp.Compartilhado;
 
-public class RepositorioBase
+public class RepositorioBase<TEntidade> where TEntidade : EntidadeBase
 {
-    private EntidadeBase[] registros = new EntidadeBase[100];
+    private readonly List<TEntidade> registros = new List<TEntidade>();
 
-    public void Cadastrar(EntidadeBase novaRegistro)
+    public void Cadastrar(TEntidade novaRegistro)
     {
-        for (int i = 0; i < registros.Length; i++)
-        {
-            if (registros[i] == null)
-            {
-                registros[i] = novaRegistro;
-                break;
-            }
-        }
+        registros.Add(novaRegistro);
     }
-
-    public bool Editar(int idSelecionado, EntidadeBase entidadeAtualizada)
+    public bool Editar(int idSelecionado, TEntidade entidadeAtualizada)
     {
-        EntidadeBase entidadeSelecionada = SelecionarPorId(idSelecionado);
+        TEntidade entidadeSelecionada = SelecionarPorId(idSelecionado);
 
         if (entidadeSelecionada == null)
             return false;
@@ -28,40 +20,27 @@ public class RepositorioBase
         return true;
     }
 
-    public void Excluir(int idSelecionado)
+    public bool Excluir(int idSelecionado)
     {
-        for (int i = 0; i < registros.Length; i++)
-        {
-            EntidadeBase o = registros[i];
+        TEntidade registro = SelecionarPorId(idSelecionado);
 
-            if (o == null)
-                continue;
+        if (registro == null)
+            return false;
 
-            if (o.Id == idSelecionado)
-            {
-                registros[i] = null;
-                break;
-            }
-        }
+        return registros.Remove(registro);
     }
-    public EntidadeBase[] SelecionarTodos()
+    public List<TEntidade> SelecionarTodos()
     {
         return registros;
     }
 
-    public EntidadeBase SelecionarPorId(int idSelecionado)
+    public TEntidade SelecionarPorId(int idSelecionado)
     {
-        for (int i = 0; i < registros.Length; i++)
+        foreach (TEntidade o in registros)
         {
-            EntidadeBase o = registros[i];
-
-            if (o == null)
-                continue;
-
             if (o.Id == idSelecionado)
                 return o;
         }
-
         return null;
     }
 }

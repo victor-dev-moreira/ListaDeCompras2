@@ -3,7 +3,7 @@ using ListaDeCompras.ConsoleApp.ModuloCategorias;
 
 namespace ListaDeCompras.ConsoleApp.ModuloProduto;
 
-public class TelaProduto : TelaBase, ITelaOpcoes
+public class TelaProduto : TelaBase<Produto>, ITelaOpcoes, ITelaCrud
 {
     public readonly RepositorioProduto repositorioProduto;
     public readonly RepositorioCategoria repositorioCategoria;
@@ -28,15 +28,10 @@ public class TelaProduto : TelaBase, ITelaOpcoes
             "Id", "Nome", "Categoria", "Unidade Medida", "Preco Aproximado"
         );
 
-        EntidadeBase[] registros = repositorioProduto.SelecionarTodos();
+        List<Produto> registros = repositorioProduto.SelecionarTodos();
 
-        for (int i = 0; i < registros.Length; i++)
+        foreach (Produto p in registros)
         {
-            Produto p = (Produto)registros[i];
-
-            if (registros[i] == null)
-                continue;
-
             Console.WriteLine(
             "{0, -6} | {1, -20} | {2, -20} | {3, -20} | {4, -20}",
             p.Id, p.Nome, p.Categoria.Nome, p.UnidadeMedida, p.PrecoAproximado
@@ -50,7 +45,7 @@ public class TelaProduto : TelaBase, ITelaOpcoes
             Console.ReadLine();
         }
     }
-    protected override EntidadeBase ObterDadosCadastrais()
+    protected override Produto ObterDadosCadastrais()
     {
         Console.Write("Digite o nome do produto: ");
         string? nomeProduto = Console.ReadLine();
@@ -60,15 +55,10 @@ public class TelaProduto : TelaBase, ITelaOpcoes
                     "Id", "Nome", "Cor"
                 );
 
-        EntidadeBase[] registros = repositorioCategoria.SelecionarTodos();
+        List<Categoria> registros = repositorioCategoria.SelecionarTodos();
 
-        for (int i = 0; i < registros.Length; i++)
+        foreach (Categoria c in registros)
         {
-            Categoria c = (Categoria)registros[i];
-
-            if (registros[i] == null)
-                continue;
-
             Console.WriteLine(
             "{0, -6} | {1, -20} | {2, -10}",
             c.Id, c.Nome, c.Cor
@@ -78,7 +68,7 @@ public class TelaProduto : TelaBase, ITelaOpcoes
         Console.Write("Digite o ID da categoria: ");
         int idSelecionado = int.Parse(Console.ReadLine());
 
-        Categoria categoriaSelecionada = (Categoria)repositorioCategoria.SelecionarPorId(idSelecionado);
+        Categoria categoriaSelecionada = repositorioCategoria.SelecionarPorId(idSelecionado);
 
         Console.WriteLine("Qual unidade de medida?");
         Console.WriteLine("1 - Kg");
@@ -118,18 +108,13 @@ public class TelaProduto : TelaBase, ITelaOpcoes
         return new Produto(nomeProduto, categoriaSelecionada, unidadeMedida, precoAproximado);
     }
 
-    protected override bool ExisteRegistroComInformacoesExclusivas(EntidadeBase entidadeBase, int? idIgnorado = null)
+    protected override bool ExisteRegistroComInformacoesExclusivas(Produto entidadeBase, int? idIgnorado = null)
     {
-        Produto produto = (Produto)entidadeBase;
-        EntidadeBase[] registros = repositorioProduto.SelecionarTodos();
+        Produto produto = entidadeBase;
+        List<Produto> registros = repositorioProduto.SelecionarTodos();
 
-        for (int i = 0; i < registros.Length; i++)
+        foreach (Produto p in registros)
         {
-            Produto p = (Produto)registros[i];
-
-            if (p == null)
-                continue;
-
             if (p.Categoria.Id == produto.Categoria.Id && p.Nome == produto.Nome)
             {
                 Console.WriteLine("---------------------------------");

@@ -12,7 +12,7 @@ while (true)
 
     while (true)
     {
-        if (telaSelecionada is TelaBase telaBase)
+        if (telaSelecionada is ITelaCrud telaBase)
         {
             string opcaoMenuInterno = telaSelecionada.ObterMenu();
             if (opcaoMenuInterno == "S")

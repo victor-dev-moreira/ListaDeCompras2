@@ -14,7 +14,7 @@ public static class GeradorIdsItens
 public class ItensDaLista : EntidadeBase
 {
     public int Id { get; private set; }
-    public ModuloProduto.Produto Produto { get; set; }
+    public Produto Produto { get; set; }
     public int Quantidade { get; private set; }
 
     public decimal PrecoTotal
@@ -33,7 +33,7 @@ public class ItensDaLista : EntidadeBase
         Quantidade = novoItem.Quantidade;
     }
 
-    public ItensDaLista(ModuloProduto.Produto produto, int quantidade)
+    public ItensDaLista(Produto produto, int quantidade)
     {
         Id = GeradorIdsItens.GerarId();
         Produto = produto;

@@ -2,7 +2,7 @@ using ListaDeCompras.ConsoleApp.Compartilhado;
 using ListaDeCompras.ConsoleApp.ModuloProduto;
 namespace ListaDeCompras.ConsoleApp.ModuloCategorias;
 
-public class TelaCategoria : TelaBase, ITelaOpcoes
+public class TelaCategoria : TelaBase<Categoria>, ITelaOpcoes, ITelaCrud
 {
     public readonly RepositorioCategoria repositorioCategoria;
     public readonly RepositorioProduto repositorioProduto;
@@ -26,15 +26,10 @@ public class TelaCategoria : TelaBase, ITelaOpcoes
             "Id", "Nome", "Cor"
         );
 
-        EntidadeBase[] registros = repositorioCategoria.SelecionarTodos();
+        List<Categoria> registros = repositorioCategoria.SelecionarTodos();
 
-        for (int i = 0; i < registros.Length; i++)
+        foreach (Categoria c in registros)
         {
-            Categoria c = (Categoria)registros[i];
-
-            if (registros[i] == null)
-                continue;
-
             Console.WriteLine(
             "{0, -6} | {1, -20} | {2, -10}",
             c.Id, c.Nome, c.Cor
@@ -49,7 +44,7 @@ public class TelaCategoria : TelaBase, ITelaOpcoes
         }
     }
 
-    protected override EntidadeBase ObterDadosCadastrais()
+    protected override Categoria ObterDadosCadastrais()
     {
         Console.Write("Digite o nome da categoria: ");
         string? nome = Console.ReadLine();
@@ -89,17 +84,13 @@ public class TelaCategoria : TelaBase, ITelaOpcoes
         return new Categoria(nome, cor);
     }
 
-    protected override bool ExisteRegistroComInformacoesExclusivas(EntidadeBase entidadeBase, int? idIgnorado = null)
+    protected override bool ExisteRegistroComInformacoesExclusivas(Categoria entidadeBase, int? idIgnorado = null)
     {
         Categoria novaCategoria = (Categoria)entidadeBase;
-        EntidadeBase[] registros = repositorioCategoria.SelecionarTodos();
+        List<Categoria> registros = repositorioCategoria.SelecionarTodos();
 
-        for (int i = 0; i < registros.Length; i++)
+        foreach (Categoria c in registros)
         {
-            Categoria c = (Categoria)registros[i];
-
-            if (c == null)
-                continue;
 
             if (idIgnorado != c.Id && c.Nome == novaCategoria.Nome)
             {
@@ -113,17 +104,12 @@ public class TelaCategoria : TelaBase, ITelaOpcoes
     }
     protected override bool ExistemDependenciasAtivasDoRegistro(int idRegistro)
     {
-        Categoria categoria = (Categoria)repositorioCategoria.SelecionarPorId(idRegistro);
+        Categoria categoria = repositorioCategoria.SelecionarPorId(idRegistro);
 
-        EntidadeBase[] registros = repositorioProduto.SelecionarTodos();
+        List<Produto> registros = repositorioProduto.SelecionarTodos();
 
-        for (int i = 0; i < registros.Length; i++)
+        foreach (Produto p in registros)
         {
-            Produto p = (Produto)registros[i];
-
-            if (p == null)
-                continue;
-
             if (p.Categoria.Nome == categoria.Nome)
             {
                 Console.WriteLine("---------------------------------");

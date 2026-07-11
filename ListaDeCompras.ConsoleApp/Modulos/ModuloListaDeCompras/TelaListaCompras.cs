@@ -3,7 +3,7 @@ using ListaDeCompras.ConsoleApp.ModuloProduto;
 
 namespace ListaDeCompras.ConsoleApp.Modulos.ModuloListaDeCompras;
 
-public class TelaListaCompras : TelaBase, ITelaOpcoes
+public class TelaListaCompras : TelaBase<ListaCompras>, ITelaOpcoes, ITelaCrud
 {
     public readonly RepositorioListaCompras repositorioListaCompras;
     private readonly RepositorioProduto repositorioProduto;
@@ -48,7 +48,7 @@ public class TelaListaCompras : TelaBase, ITelaOpcoes
         Console.Write("Qual ID da lista que deseja adicionar o item? ");
         int idSelecionadoLista = int.Parse(Console.ReadLine());
 
-        ListaCompras listaSelecionada = (ListaCompras)repositorioListaCompras.SelecionarPorId(idSelecionadoLista);
+        ListaCompras listaSelecionada = repositorioListaCompras.SelecionarPorId(idSelecionadoLista);
 
         Console.WriteLine("---------------------------------");
         Console.WriteLine($"Gestão da lista \"{listaSelecionada.NomeDaLista}\"");
@@ -64,7 +64,7 @@ public class TelaListaCompras : TelaBase, ITelaOpcoes
         Console.Write("Qual quantidade deseja adicionar? ");
         int quantidade = int.Parse(Console.ReadLine());
 
-        ModuloProduto.Produto produtoSelecionado = (ModuloProduto.Produto)repositorioProduto.SelecionarPorId(idSelcionadoProduto);
+        Produto produtoSelecionado = repositorioProduto.SelecionarPorId(idSelcionadoProduto);
 
         ItensDaLista novoItem = new ItensDaLista(produtoSelecionado, quantidade);
 
@@ -123,7 +123,7 @@ public class TelaListaCompras : TelaBase, ITelaOpcoes
         Console.Write("Qual ID da lista que deseja adicionar o item? ");
         int idSelecionadoLista = int.Parse(Console.ReadLine());
 
-        ListaCompras listaSelecionada = (ListaCompras)repositorioListaCompras.SelecionarPorId(idSelecionadoLista);
+        ListaCompras listaSelecionada = repositorioListaCompras.SelecionarPorId(idSelecionadoLista);
 
         Console.WriteLine("---------------------------------");
         Console.WriteLine($"Gestão da lista \"{listaSelecionada.NomeDaLista}\"");
@@ -134,14 +134,10 @@ public class TelaListaCompras : TelaBase, ITelaOpcoes
             "Id", "Nome", "Quantidade", "Preco Total"
         );
 
-        ItensDaLista[] itensLista = listaSelecionada.Itens;
+        List<ItensDaLista> itensLista = listaSelecionada.Itens;
 
-        for (int i = 0; i < itensLista.Length; i++)
+        foreach (ItensDaLista itens in itensLista)
         {
-            ItensDaLista itens = itensLista[i];
-
-            if (itensLista[i] == null)
-                continue;
 
             Console.WriteLine(
             "{0, -6} | {1, -20} | {2, -20} | {3, -20}",
@@ -167,15 +163,10 @@ public class TelaListaCompras : TelaBase, ITelaOpcoes
             "Id", "Nome", "Categoria", "Unidade Medida", "Preco Aproximado"
         );
 
-        EntidadeBase[] registros = repositorioProduto.SelecionarTodos();
+        List<Produto> registros = repositorioProduto.SelecionarTodos();
 
-        for (int i = 0; i < registros.Length; i++)
+        foreach (Produto p in registros)
         {
-            ModuloProduto.Produto p = (ModuloProduto.Produto)registros[i];
-
-            if (registros[i] == null)
-                continue;
-
             Console.WriteLine(
             "{0, -6} | {1, -20} | {2, -20} | {3, -20} | {4, -20}",
             p.Id, p.Nome, p.Categoria.Nome, p.UnidadeMedida, p.PrecoAproximado
@@ -196,15 +187,10 @@ public class TelaListaCompras : TelaBase, ITelaOpcoes
             "Id", "Nome", "Data de Criacao", "Status"
         );
 
-        EntidadeBase[] registros = repositorioListaCompras.SelecionarTodos();
+        List<ListaCompras> registros = repositorioListaCompras.SelecionarTodos();
 
-        for (int i = 0; i < registros.Length; i++)
+        foreach (ListaCompras l in registros)
         {
-            ListaCompras l = (ListaCompras)registros[i];
-
-            if (registros[i] == null)
-                continue;
-
             Console.WriteLine(
             "{0, -6} | {1, -20} | {2, -20} | {3, -10}",
             l.Id, l.NomeDaLista, l.DataDeCriacao.ToShortDateString(), l.StatusLista
@@ -218,7 +204,7 @@ public class TelaListaCompras : TelaBase, ITelaOpcoes
             Console.ReadLine();
         }
     }
-    protected override EntidadeBase ObterDadosCadastrais()
+    protected override ListaCompras ObterDadosCadastrais()
     {
         Console.Write("Qual nome da lista? ");
         string? nome = Console.ReadLine();
