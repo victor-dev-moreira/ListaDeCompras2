@@ -1,12 +1,22 @@
+using ListaDeCompras.ConsoleApp.Compartilhado.Arquivos;
 namespace ListaDeCompras.ConsoleApp.Compartilhado;
 
-public class RepositorioBase<TEntidade> where TEntidade : EntidadeBase
+public abstract class RepositorioBase<TEntidade> where TEntidade : EntidadeBase
 {
-    private readonly List<TEntidade> registros = new List<TEntidade>();
+    private readonly List<TEntidade> registros;
 
+    protected abstract List<TEntidade> ObterRegistros();
+
+    public RepositorioBase(ContextoJson contexto)
+    {
+        this.contexto = contexto;
+        registros = ObterRegistros();
+    }
+    protected readonly ContextoJson contexto;
     public void Cadastrar(TEntidade novaRegistro)
     {
         registros.Add(novaRegistro);
+        contexto.Salvar();
     }
     public bool Editar(int idSelecionado, TEntidade entidadeAtualizada)
     {
@@ -16,6 +26,8 @@ public class RepositorioBase<TEntidade> where TEntidade : EntidadeBase
             return false;
 
         entidadeSelecionada.Atualizar(entidadeAtualizada);
+
+        contexto.Salvar();
 
         return true;
     }
@@ -27,7 +39,15 @@ public class RepositorioBase<TEntidade> where TEntidade : EntidadeBase
         if (registro == null)
             return false;
 
-        return registros.Remove(registro);
+        bool conseguiuRemover = registros.Remove(registro);
+
+        if (!conseguiuRemover)
+            return false;
+
+        contexto.Salvar();
+
+        return true;
+
     }
     public List<TEntidade> SelecionarTodos()
     {

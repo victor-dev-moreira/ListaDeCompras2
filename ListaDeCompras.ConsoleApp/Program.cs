@@ -1,4 +1,6 @@
 ﻿using ListaDeCompras.ConsoleApp.Compartilhado;
+using ListaDeCompras.ConsoleApp.Compartilhado.Arquivos;
+using ListaDeCompras.ConsoleApp.ModuloCategorias;
 using ListaDeCompras.ConsoleApp.Modulos.ModuloListaDeCompras;
 
 TelaPrincipal telaPrincipal = new TelaPrincipal();

@@ -1,3 +1,4 @@
+using ListaDeCompras.ConsoleApp.Compartilhado.Arquivos;
 using ListaDeCompras.ConsoleApp.ModuloCategorias;
 using ListaDeCompras.ConsoleApp.ModuloProduto;
 using ListaDeCompras.ConsoleApp.Modulos.ModuloListaDeCompras;
@@ -11,23 +12,12 @@ public class TelaPrincipal
 
     public TelaPrincipal()
     {
-        repositorioCategoria = new RepositorioCategoria();
-        repositorioProduto = new RepositorioProduto();
-        repositorioListaCompras = new RepositorioListaCompras();
+        ContextoJson contexto = new ContextoJson();
+        contexto.Carregar();
 
-        ListaCompras listaComprasTeste = new ListaCompras("Compras Do Mês");
-        Categoria categoriaTeste = new Categoria("Produtos higienicos", CorCategoria.Azul);
-
-        repositorioCategoria.Cadastrar(categoriaTeste);
-
-        Produto produtoTeste = new Produto("Detergente",
-        categoriaTeste,
-        UnidadeMedidaProduto.Un,
-        3.45m);
-
-        repositorioProduto.Cadastrar(produtoTeste);
-        listaComprasTeste.AdicionarItem(new ItensDaLista(produtoTeste, 3));
-        repositorioListaCompras.Cadastrar(listaComprasTeste);
+        repositorioCategoria = new RepositorioCategoria(contexto);
+        repositorioProduto = new RepositorioProduto(contexto);
+        repositorioListaCompras = new RepositorioListaCompras(contexto);
     }
     public ITelaOpcoes ObterMenuPrincipal()
     {

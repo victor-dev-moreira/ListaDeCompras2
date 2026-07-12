@@ -19,7 +19,11 @@ public enum CorCategoria
 }
 public class Categoria : EntidadeBase
 {
-    public string Nome { get; private set; }
+
+    public Categoria()
+    {
+    }
+    public string Nome { get; set; }
     public CorCategoria Cor { get; set; }
 
     public Categoria(string nome, CorCategoria cor)

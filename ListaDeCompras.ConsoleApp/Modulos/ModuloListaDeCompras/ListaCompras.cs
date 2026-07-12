@@ -18,11 +18,14 @@ public enum Status
 }
 public class ListaCompras : EntidadeBase
 {
-    public string NomeDaLista { get; private set; }
-    public DateTime DataDeCriacao { get; private set; }
-    public Status StatusLista { get; private set; } = Status.Aberta;
+    public string NomeDaLista { get; set; }
+    public DateTime DataDeCriacao { get; set; }
+    public Status StatusLista { get; set; } = Status.Aberta;
     public List<ItensDaLista> Itens { get; set; } = new List<ItensDaLista>();
 
+    public ListaCompras()
+    {
+    }
     public ListaCompras(string nomeDaLista)
     {
         Id = GeradorIdsListaDeCompras.GerarId();

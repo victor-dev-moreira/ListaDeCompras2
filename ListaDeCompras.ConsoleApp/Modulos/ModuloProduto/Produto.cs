@@ -22,11 +22,14 @@ public enum UnidadeMedidaProduto
 }
 public class Produto : EntidadeBase
 {
-    public string Nome { get; private set; }
-    public Categoria Categoria { get; private set; }
-    public UnidadeMedidaProduto UnidadeMedida { get; private set; }
-    public decimal PrecoAproximado { get; private set; }
+    public string Nome { get; set; }
+    public Categoria Categoria { get; set; }
+    public UnidadeMedidaProduto UnidadeMedida { get; set; }
+    public decimal PrecoAproximado { get; set; }
 
+    public Produto()
+    {
+    }
     public Produto(string nome, Categoria categoria, UnidadeMedidaProduto unidadeMedida, decimal precoAproximado)
     {
         Id = GeradorIdsProduto.GerarId();
