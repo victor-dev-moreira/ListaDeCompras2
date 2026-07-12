@@ -47,10 +47,29 @@ public abstract class TelaBase<TEntidade> where TEntidade : EntidadeBase
         if (entidadeNova == null)
             return;
 
+        List<string> erros = entidadeNova.Validar();
+
+        if (erros.Count > 0)
+        {
+            string erro = erros.First();
+            Console.WriteLine("---------------------------------");
+            Console.ForegroundColor = ConsoleColor.Red;
+            Console.WriteLine(erro);
+            Console.ResetColor();
+            Console.WriteLine("---------------------------------");
+            Console.WriteLine("Pressione enter para prosseguir");
+            Console.ReadLine();
+
+            Cadastrar();
+            return;
+        }
+
         if (ExisteRegistroComInformacoesExclusivas(entidadeNova))
         {
             Console.WriteLine("Pressione enter para prosseguir");
             Console.ReadLine();
+            Cadastrar();
+
             return;
         }
 
@@ -76,10 +95,27 @@ public abstract class TelaBase<TEntidade> where TEntidade : EntidadeBase
 
         TEntidade entidadeAtualizada = ObterDadosCadastrais();
 
+        List<string> erros = entidadeAtualizada.Validar();
+        if (erros.Count > 0)
+        {
+            string erro = erros.First();
+            Console.WriteLine("---------------------------------");
+            Console.ForegroundColor = ConsoleColor.Red;
+            Console.WriteLine(erro);
+            Console.ResetColor();
+            Console.WriteLine("---------------------------------");
+            Console.WriteLine("Pressione enter para prosseguir");
+            Console.ReadLine();
+            Editar();
+
+            return;
+        }
+
         if (ExisteRegistroComInformacoesExclusivas(entidadeAtualizada, idSelecionado))
         {
             Console.WriteLine("Pressione enter para prosseguir");
             Console.ReadLine();
+            Cadastrar();
             return;
         }
 

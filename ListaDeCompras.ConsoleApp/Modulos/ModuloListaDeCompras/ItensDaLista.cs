@@ -33,6 +33,11 @@ public class ItensDaLista : EntidadeBase
         Quantidade = novoItem.Quantidade;
     }
 
+    public override List<string> Validar()
+    {
+        throw new NotImplementedException();
+    }
+
     public ItensDaLista(Produto produto, int quantidade)
     {
         Id = GeradorIdsItens.GerarId();

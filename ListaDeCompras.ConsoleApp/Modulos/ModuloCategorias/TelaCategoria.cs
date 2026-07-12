@@ -52,10 +52,11 @@ public class TelaCategoria : TelaBase<Categoria>, ITelaOpcoes, ITelaCrud
         Console.WriteLine("---------------------------------");
         Console.WriteLine("Selecione a cor da categoria");
         Console.WriteLine("---------------------------------");
-        Console.WriteLine("1- Branco");
+        Console.WriteLine("1- Branco (Padrão)");
         Console.WriteLine("2- Vermelho");
         Console.WriteLine("3- Verde");
         Console.WriteLine("4- Azul");
+        Console.WriteLine("---------------------------------");
         Console.Write("Digite a cor da categoria: ");
         string? corSelecionada = Console.ReadLine();
 

@@ -169,7 +169,11 @@ public class TelaListaCompras : TelaBase<ListaCompras>, ITelaOpcoes, ITelaCrud
         {
             Console.WriteLine(
             "{0, -6} | {1, -20} | {2, -20} | {3, -20} | {4, -20}",
-            p.Id, p.Nome, p.Categoria.Nome, p.UnidadeMedida, p.PrecoAproximado
+            p.Id,
+            p.Nome,
+            p.Categoria.Nome,
+            string.Join(" ", p.ValorUnidadeMedida, p.UnidadeMedida),
+            p.PrecoAproximado
             );
         }
     }

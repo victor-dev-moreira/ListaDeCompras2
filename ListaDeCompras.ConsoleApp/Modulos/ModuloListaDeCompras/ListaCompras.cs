@@ -59,4 +59,14 @@ public class ListaCompras : EntidadeBase
         DataDeCriacao = novaLista.DataDeCriacao;
         StatusLista = novaLista.StatusLista;
     }
+
+    public override List<string> Validar()
+    {
+        List<string> erros = new List<string>();
+
+        if (NomeDaLista.Length < 3 || NomeDaLista.Length > 100)
+            erros.Add("O campo \"Nome\" deve ter entre 3 a 100 caracteres!");
+
+        return erros;
+    }
 }

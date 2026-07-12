@@ -34,7 +34,11 @@ public class TelaProduto : TelaBase<Produto>, ITelaOpcoes, ITelaCrud
         {
             Console.WriteLine(
             "{0, -6} | {1, -20} | {2, -20} | {3, -20} | {4, -20}",
-            p.Id, p.Nome, p.Categoria.Nome, p.UnidadeMedida, p.PrecoAproximado
+            p.Id,
+            p.Nome,
+            p.Categoria.Nome,
+            string.Join(" ", p.ValorUnidadeMedida, p.UnidadeMedida),
+            p.PrecoAproximado
             );
         }
 
@@ -67,6 +71,9 @@ public class TelaProduto : TelaBase<Produto>, ITelaOpcoes, ITelaCrud
 
         Console.Write("Digite o ID da categoria: ");
         int idSelecionado = int.Parse(Console.ReadLine());
+
+        Console.Write("Digite o valor da Unidade De Medida: ");
+        int valorUnidadeMedida = int.Parse(Console.ReadLine());
 
         Categoria categoriaSelecionada = repositorioCategoria.SelecionarPorId(idSelecionado);
 
@@ -105,7 +112,7 @@ public class TelaProduto : TelaBase<Produto>, ITelaOpcoes, ITelaCrud
         Console.Write("Qual preco aproximado do produto? ");
         decimal precoAproximado = decimal.Parse(Console.ReadLine());
 
-        return new Produto(nomeProduto, categoriaSelecionada, unidadeMedida, precoAproximado);
+        return new Produto(nomeProduto, categoriaSelecionada, unidadeMedida, precoAproximado, valorUnidadeMedida);
     }
 
     protected override bool ExisteRegistroComInformacoesExclusivas(Produto entidadeBase, int? idIgnorado = null)
