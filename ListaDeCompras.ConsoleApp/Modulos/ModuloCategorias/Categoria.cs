@@ -24,7 +24,6 @@ public enum CorCategoria
 }
 public class Categoria : EntidadeBase
 {
-
     public Categoria()
     {
     }

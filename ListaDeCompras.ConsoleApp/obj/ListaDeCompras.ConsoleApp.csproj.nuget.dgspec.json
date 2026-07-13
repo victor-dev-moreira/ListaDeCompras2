@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "c:\\AcademiaDoProgramador\\c#\\ListaDeCompras\\ListaDeCompras.ConsoleApp\\ListaDeCompras.ConsoleApp.csproj": {}
+    "C:\\AcademiaDoProgramador\\c#\\ListaDeCompras\\ListaDeCompras.ConsoleApp\\ListaDeCompras.ConsoleApp.csproj": {}
   },
   "projects": {
-    "c:\\AcademiaDoProgramador\\c#\\ListaDeCompras\\ListaDeCompras.ConsoleApp\\ListaDeCompras.ConsoleApp.csproj": {
+    "C:\\AcademiaDoProgramador\\c#\\ListaDeCompras\\ListaDeCompras.ConsoleApp\\ListaDeCompras.ConsoleApp.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "c:\\AcademiaDoProgramador\\c#\\ListaDeCompras\\ListaDeCompras.ConsoleApp\\ListaDeCompras.ConsoleApp.csproj",
+        "projectUniqueName": "C:\\AcademiaDoProgramador\\c#\\ListaDeCompras\\ListaDeCompras.ConsoleApp\\ListaDeCompras.ConsoleApp.csproj",
         "projectName": "ListaDeCompras.ConsoleApp",
-        "projectPath": "c:\\AcademiaDoProgramador\\c#\\ListaDeCompras\\ListaDeCompras.ConsoleApp\\ListaDeCompras.ConsoleApp.csproj",
+        "projectPath": "C:\\AcademiaDoProgramador\\c#\\ListaDeCompras\\ListaDeCompras.ConsoleApp\\ListaDeCompras.ConsoleApp.csproj",
         "packagesPath": "C:\\Users\\victo\\.nuget\\packages\\",
-        "outputPath": "c:\\AcademiaDoProgramador\\c#\\ListaDeCompras\\ListaDeCompras.ConsoleApp\\obj\\",
+        "outputPath": "C:\\AcademiaDoProgramador\\c#\\ListaDeCompras\\ListaDeCompras.ConsoleApp\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
